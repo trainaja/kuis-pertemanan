@@ -1,5 +1,5 @@
 // =========================================================
-// 1. HELPER FOTO & 5 TEMPLATE TEMA (75 SOAL TANPA JAWABAN DEFAULT)
+// 1. HELPER FOTO & 5 TEMPLATE TEMA (75 SOAL)
 // =========================================================
 const U = (id) => `https://images.unsplash.com/photo-${id}?w=450&q=75`;
 
@@ -108,11 +108,10 @@ const TEMPLATES = {
   ]
 };
 
-// Daftar indeks seluruh 75 soal preset agar link sangat pendek (~250 karakter)
 const THEME_KEYS = ["sehari_hari", "kebiasaan", "healing", "tugas", "random"];
 const ALL_PRESETS = [];
 THEME_KEYS.forEach(tKey => {
-  TEMPLATES[tKey].forEach((item, idx) => {
+  TEMPLATES[tKey].forEach((item) => {
     item.presetId = ALL_PRESETS.length;
     ALL_PRESETS.push(item);
   });
@@ -120,12 +119,12 @@ THEME_KEYS.forEach(tKey => {
 
 const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%' height='100%' fill='%23cbd5e1'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23334155' font-family='sans-serif' font-weight='bold' font-size='18'>Foto Pilihan</text></svg>";
 
-// State Aplikasi
 let selectedThemes = ["sehari_hari"];
 let targetQuestionCount = 10;
 let activeStyleTheme = "theme-brutalism";
 let currentQuestions = [];
 let activeQuizData = null;
+let currentQuizEncoded = "";
 let playIndex = 0;
 let playScore = 0;
 let friendName = "";
@@ -133,7 +132,41 @@ let isAnswering = false;
 let latestResultLink = "";
 
 // =========================================================
-// 2. LOGIKA MULTI-TEMA & JUMLAH SOAL
+// 2. HELPER COPY ANTI GAGAL (MENDUKUNG WEBVIEW WA / IG)
+// =========================================================
+function copyTextReliable(text, btnEl, defaultText) {
+  const onSuccess = () => {
+    btnEl.textContent = "Tersalin!";
+    setTimeout(() => (btnEl.textContent = defaultText), 2200);
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+  } else {
+    fallbackCopy(text, onSuccess);
+  }
+}
+
+function fallbackCopy(text, callback) {
+  const temp = document.createElement("textarea");
+  temp.value = text;
+  temp.style.position = "fixed";
+  temp.style.opacity = "0";
+  document.body.appendChild(temp);
+  temp.focus();
+  temp.select();
+  temp.setSelectionRange(0, 99999);
+  try {
+    document.execCommand("copy");
+    callback();
+  } catch (e) {
+    prompt("Salin manual link di bawah ini:", text);
+  }
+  document.body.removeChild(temp);
+}
+
+// =========================================================
+// 3. LOGIKA MULTI-TEMA & JUMLAH SOAL
 // =========================================================
 function shuffleArray(arr) {
   const copy = [...arr];
@@ -211,7 +244,7 @@ document.getElementById("btn-reshuffle").addEventListener("click", () => {
 });
 
 // =========================================================
-// 3. SWITCHER GAYA UI
+// 4. SWITCHER GAYA UI & NAVIGASI VIEW
 // =========================================================
 function applyStyleTheme(themeClass) {
   activeStyleTheme = themeClass;
@@ -225,9 +258,6 @@ document.querySelectorAll(".theme-btn").forEach(btn => {
   btn.addEventListener("click", () => applyStyleTheme(btn.dataset.theme));
 });
 
-// =========================================================
-// 4. NAVIGASI & EDITOR SOAL
-// =========================================================
 function switchView(viewId) {
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   document.getElementById(viewId).classList.add("active");
@@ -394,7 +424,6 @@ function encodeQuizData(quizObj) {
     s: quizObj.secret,
     t: quizObj.styleTheme === "theme-neumorphism" ? 1 : 0,
     q: quizObj.questions.map(item => {
-      // Jika soal berasal dari template dan tidak diubah teks/fotonya, cukup kirim ID & jawaban
       if (typeof item.presetId === "number" && ALL_PRESETS[item.presetId]) {
         const orig = ALL_PRESETS[item.presetId];
         if (
@@ -476,8 +505,8 @@ document.getElementById("btn-generate").addEventListener("click", () => {
     questions: currentQuestions
   };
 
-  const encoded = encodeQuizData(payload);
-  const fullUrl = `${window.location.origin}${window.location.pathname}?quiz=${encoded}`;
+  currentQuizEncoded = encodeQuizData(payload);
+  const fullUrl = `${window.location.origin}${window.location.pathname}?quiz=${currentQuizEncoded}`;
 
   document.getElementById("share-url").value = fullUrl;
   document.getElementById("share-box").classList.remove("hidden");
@@ -485,12 +514,9 @@ document.getElementById("btn-generate").addEventListener("click", () => {
   activeQuizData = payload;
 });
 
-document.getElementById("btn-copy").addEventListener("click", () => {
-  const input = document.getElementById("share-url");
-  input.select();
-  navigator.clipboard.writeText(input.value);
-  document.getElementById("btn-copy").textContent = "Tersalin!";
-  setTimeout(() => (document.getElementById("btn-copy").textContent = "Salin"), 2000);
+document.getElementById("btn-copy").addEventListener("click", (e) => {
+  const val = document.getElementById("share-url").value;
+  copyTextReliable(val, e.currentTarget, "Salin");
 });
 
 document.getElementById("btn-preview-play").addEventListener("click", () => {
@@ -498,10 +524,13 @@ document.getElementById("btn-preview-play").addEventListener("click", () => {
 });
 
 // =========================================================
-// 6. LOGIKA BERMAIN TEMAN & KARTU HASIL + LINK HASIL
+// 6. LOGIKA BERMAIN TEMAN & KARTU HASIL
 // =========================================================
 function setupPlayerIntro(quizData) {
   activeQuizData = quizData;
+  if (currentQuizEncoded) {
+    history.replaceState(null, "", `${window.location.pathname}?quiz=${currentQuizEncoded}`);
+  }
   if (quizData.styleTheme) {
     applyStyleTheme(quizData.styleTheme);
   }
@@ -621,18 +650,18 @@ function renderResultScreen(resData) {
   const encodedResult = toUrlSafeBase64(JSON.stringify(resData));
   latestResultLink = `${window.location.origin}${window.location.pathname}?res=${encodedResult}`;
 
+  // Otomatis update address bar browser ke link hasil agar aman jika disalin manual
+  history.replaceState(null, "", `?res=${encodedResult}`);
+
   const retryBtn = document.getElementById("btn-retry");
   retryBtn.classList.toggle("hidden", !activeQuizData);
 
   switchView("view-result");
 }
 
-document.getElementById("btn-share-result").addEventListener("click", () => {
+document.getElementById("btn-share-result").addEventListener("click", (e) => {
   if (!latestResultLink) return;
-  navigator.clipboard.writeText(latestResultLink);
-  const btn = document.getElementById("btn-share-result");
-  btn.textContent = "Link Hasil Tersalin! Kirim ke Temanmu";
-  setTimeout(() => (btn.textContent = "Salin Link Hasil untuk Dikirim Balik"), 2500);
+  copyTextReliable(latestResultLink, e.currentTarget, "Salin Link Hasil untuk Dikirim Balik");
 });
 
 document.getElementById("btn-retry").addEventListener("click", () => {
@@ -640,6 +669,7 @@ document.getElementById("btn-retry").addEventListener("click", () => {
 });
 
 document.getElementById("btn-create-own").addEventListener("click", () => {
+  currentQuizEncoded = "";
   history.replaceState(null, "", window.location.pathname);
   updateThemeButtonsUI();
   buildMixedQuestions();
@@ -647,9 +677,9 @@ document.getElementById("btn-create-own").addEventListener("click", () => {
 });
 
 // =========================================================
-// 7. INISIALISASI SAAT HALAMAN DIBUKA
+// 7. INISIALISASI LANGSUNG SAAT HALAMAN SIAP
 // =========================================================
-window.addEventListener("DOMContentLoaded", () => {
+function initApp() {
   const params = new URLSearchParams(window.location.search);
   const hash = window.location.hash;
 
@@ -667,6 +697,7 @@ window.addEventListener("DOMContentLoaded", () => {
   const quizParam = params.get("quiz") || (hash.startsWith("#quiz=") ? hash.slice(6) : null);
   if (quizParam) {
     try {
+      currentQuizEncoded = quizParam;
       const parsedQuiz = decodeQuizData(quizParam);
       setupPlayerIntro(parsedQuiz);
       return;
@@ -677,4 +708,10 @@ window.addEventListener("DOMContentLoaded", () => {
 
   updateThemeButtonsUI();
   buildMixedQuestions();
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
