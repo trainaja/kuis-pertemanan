@@ -108,6 +108,16 @@ const TEMPLATES = {
   ]
 };
 
+// Daftar indeks seluruh 75 soal preset agar link sangat pendek (~250 karakter)
+const THEME_KEYS = ["sehari_hari", "kebiasaan", "healing", "tugas", "random"];
+const ALL_PRESETS = [];
+THEME_KEYS.forEach(tKey => {
+  TEMPLATES[tKey].forEach((item, idx) => {
+    item.presetId = ALL_PRESETS.length;
+    ALL_PRESETS.push(item);
+  });
+});
+
 const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%' height='100%' fill='%23cbd5e1'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23334155' font-family='sans-serif' font-weight='bold' font-size='18'>Foto Pilihan</text></svg>";
 
 // State Aplikasi
@@ -311,7 +321,7 @@ function uploadPhoto(idx, side, inputEl) {
     const img = new Image();
     img.onload = function () {
       const canvas = document.createElement("canvas");
-      const maxWidth = 150;
+      const maxWidth = 140;
       const scale = maxWidth / img.width;
       canvas.width = maxWidth;
       canvas.height = img.height * scale;
@@ -343,7 +353,7 @@ document.getElementById("btn-add-question").addEventListener("click", () => {
 });
 
 // =========================================================
-// 5. URL-SAFE ENCODE & DECODE (ANTI TERPOTONG DI CHAT)
+// 5. KOMPRESI SUPER PENDEK (PRESET ID + URL-SAFE BASE64)
 // =========================================================
 const UNSPLASH_PREFIX = "https://images.unsplash.com/photo-";
 const UNSPLASH_SUFFIX = "?w=450&q=75";
@@ -383,14 +393,29 @@ function encodeQuizData(quizObj) {
     m: quizObj.minScore,
     s: quizObj.secret,
     t: quizObj.styleTheme === "theme-neumorphism" ? 1 : 0,
-    q: quizObj.questions.map(item => [
-      item.prompt || "Mana yang lebih aku pilih?",
-      item.textA,
-      packUrl(item.imgA),
-      item.textB,
-      packUrl(item.imgB),
-      item.answer
-    ])
+    q: quizObj.questions.map(item => {
+      // Jika soal berasal dari template dan tidak diubah teks/fotonya, cukup kirim ID & jawaban
+      if (typeof item.presetId === "number" && ALL_PRESETS[item.presetId]) {
+        const orig = ALL_PRESETS[item.presetId];
+        if (
+          orig.prompt === item.prompt &&
+          orig.textA === item.textA &&
+          orig.imgA === item.imgA &&
+          orig.textB === item.textB &&
+          orig.imgB === item.imgB
+        ) {
+          return [item.presetId, item.answer];
+        }
+      }
+      return [
+        item.prompt || "Mana yang lebih aku pilih?",
+        item.textA,
+        packUrl(item.imgA),
+        item.textB,
+        packUrl(item.imgB),
+        item.answer
+      ];
+    })
   };
   return toUrlSafeBase64(JSON.stringify(compact));
 }
@@ -403,19 +428,31 @@ function decodeQuizData(encodedStr) {
     minScore: compact.m,
     secret: compact.s,
     styleTheme: compact.t === 1 ? "theme-neumorphism" : "theme-brutalism",
-    questions: compact.q.map(arr => ({
-      prompt: arr[0],
-      textA: arr[1],
-      imgA: unpackUrl(arr[2]),
-      textB: arr[3],
-      imgB: unpackUrl(arr[4]),
-      answer: arr[5]
-    }))
+    questions: compact.q.map(arr => {
+      if (arr.length === 2 && typeof arr[0] === "number" && ALL_PRESETS[arr[0]]) {
+        const orig = ALL_PRESETS[arr[0]];
+        return {
+          prompt: orig.prompt,
+          textA: orig.textA,
+          imgA: orig.imgA,
+          textB: orig.textB,
+          imgB: orig.imgB,
+          answer: arr[1]
+        };
+      }
+      return {
+        prompt: arr[0],
+        textA: arr[1],
+        imgA: unpackUrl(arr[2]),
+        textB: arr[3],
+        imgB: unpackUrl(arr[4]),
+        answer: arr[5]
+      };
+    })
   };
 }
 
 document.getElementById("btn-generate").addEventListener("click", () => {
-  // Pastikan semua soal sudah dipilih jawabannya
   const unansweredIdx = currentQuestions.findIndex(q => q.answer !== "A" && q.answer !== "B");
   if (unansweredIdx !== -1) {
     const targetCard = document.getElementById(`q-card-${unansweredIdx}`);
@@ -444,7 +481,7 @@ document.getElementById("btn-generate").addEventListener("click", () => {
 
   document.getElementById("share-url").value = fullUrl;
   document.getElementById("share-box").classList.remove("hidden");
-  document.getElementById("url-warning").classList.toggle("hidden", fullUrl.length < 3800);
+  document.getElementById("url-warning").classList.toggle("hidden", fullUrl.length < 1800);
   activeQuizData = payload;
 });
 
@@ -581,7 +618,6 @@ function renderResultScreen(resData) {
     document.getElementById("vault-content").textContent = `Butuh skor minimal ${resData.minScore}% untuk membuka pesan dari ${resData.creator}.`;
   }
 
-  // Buat link khusus hasil skor agar bisa dikirim balik ke pembuat kuis
   const encodedResult = toUrlSafeBase64(JSON.stringify(resData));
   latestResultLink = `${window.location.origin}${window.location.pathname}?res=${encodedResult}`;
 
@@ -617,7 +653,6 @@ window.addEventListener("DOMContentLoaded", () => {
   const params = new URLSearchParams(window.location.search);
   const hash = window.location.hash;
 
-  // Cek apakah link berisi hasil skor (?res=...)
   const resParam = params.get("res") || (hash.startsWith("#res=") ? hash.slice(5) : null);
   if (resParam) {
     try {
@@ -629,7 +664,6 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Cek apakah link berisi kuis (?quiz=... atau #quiz=...)
   const quizParam = params.get("quiz") || (hash.startsWith("#quiz=") ? hash.slice(6) : null);
   if (quizParam) {
     try {
