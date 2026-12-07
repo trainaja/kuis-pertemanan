@@ -4,14 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Seberapa Kenal Kamu Sama Aku?</title>
+  <script>
+    (function () {
+      var q = window.location.search + window.location.hash;
+      if (q.indexOf("res=") !== -1) {
+        document.documentElement.setAttribute("data-start-view", "result");
+      } else if (q.indexOf("quiz=") !== -1) {
+        document.documentElement.setAttribute("data-start-view", "play");
+      } else {
+        document.documentElement.setAttribute("data-start-view", "creator");
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body class="theme-brutalism">
   <main class="app-container">
 
-    <!-- Switcher Gaya Desain: Neo-Brutalism vs Neumorphism -->
+    <!-- Switcher Gaya Desain -->
     <nav class="theme-bar" id="theme-bar">
       <span class="theme-label">Gaya UI:</span>
       <div class="theme-switch">
@@ -30,7 +42,6 @@
         <p>Gabungkan hingga 5 tema sekaligus dan pilih paket 10 atau 15 soal.</p>
       </header>
 
-      <!-- Pilih Multi-Tema & Jumlah Soal -->
       <div class="card">
         <div class="label-between">
           <label class="section-label">1. Pilih Tema (Bisa lebih dari 1, maks. 5)</label>
@@ -54,7 +65,6 @@
         </div>
       </div>
 
-      <!-- Data Diri Pembuat Kuis -->
       <div class="card">
         <label class="section-label" for="creator-name">2. Identitas & Pesan Rahasia</label>
         <input type="text" id="creator-name" placeholder="Nama panggilanmu (misal: Dimas)" maxlength="25" />
@@ -71,32 +81,30 @@
         <textarea id="secret-message" rows="2" placeholder="Pesan rahasia yang cuma kebuka kalau skor temanmu tembus target..."></textarea>
       </div>
 
-      <!-- Daftar Pertanyaan This or That -->
       <div class="questions-header">
         <div class="q-header-row">
           <label class="section-label">3. Daftar Soal (<span id="question-count">10</span> Pertanyaan)</label>
           <button type="button" id="btn-reshuffle" class="btn-mini-outline">Acak Ulang Soal</button>
         </div>
-        <span class="hint">Edit kalimat cerita pengantar atau klik "Jawaban Gue" pada foto pilihanmu.</span>
+        <span class="hint">Klik "Pilih Ini" pada tiap soal untuk menandai jawaban pilihanmu.</span>
       </div>
 
       <div id="questions-list"></div>
 
       <button type="button" id="btn-add-question" class="btn-secondary">+ Tambah Pertanyaan Manual</button>
 
-      <!-- Tombol Generate Link -->
       <div class="action-bar">
         <button type="button" id="btn-generate" class="btn-primary">Buat Link Kuis Sekarang</button>
       </div>
 
-      <!-- Kotak Hasil Link -->
       <div id="share-box" class="card share-box hidden">
         <p class="share-title">Link kuis siap dibagikan ke WA / IG Story!</p>
+        <p id="url-warning" class="url-warning hidden">Link terlalu panjang karena banyak foto galeri yang di-upload. Disarankan pakai tombol "Link Foto" agar tidak terpotong di WhatsApp.</p>
         <div class="copy-row">
           <input type="text" id="share-url" readonly />
           <button type="button" id="btn-copy" class="btn-primary">Salin</button>
         </div>
-        <button type="button" id="btn-preview-play" class="btn-ghost">Coba Mainkan Kuis Ini Sekarang →</button>
+        <a id="open-quiz-link" href="#" target="_blank" rel="noopener" class="btn-ghost" style="display:block;text-align:center;">Buka Link Kuis di Tab Baru →</a>
       </div>
     </section>
 
@@ -104,7 +112,6 @@
          MODE 2: HALAMAN BERMAIN TEMAN (PLAYER)
     =========================================== -->
     <section id="view-play" class="view">
-      <!-- Intro Sebelum Mulai -->
       <div id="play-intro" class="card center-box">
         <span class="badge">TANTANGAN PERTEMANAN</span>
         <h2 id="intro-title">Seberapa kenal kamu sama ...?</h2>
@@ -113,7 +120,6 @@
         <button type="button" id="btn-start-quiz" class="btn-primary">Mulai Tebak!</button>
       </div>
 
-      <!-- Arena Kartu This or That -->
       <div id="play-arena" class="hidden">
         <div class="progress-wrapper card">
           <div class="progress-info">
@@ -125,14 +131,12 @@
           </div>
         </div>
 
-        <!-- Kotak Cerita / Pertanyaan Pengantar -->
         <div class="prompt-card" id="arena-question-box">
           <span class="prompt-tag">CERITA & PERTANYAAN</span>
-          <h3 class="arena-prompt" id="arena-prompt-text">Kalau libur panjang tiba, destinasi liburan impianku ke mana?</h3>
+          <h3 class="arena-prompt" id="arena-prompt-text">Memuat pertanyaan...</h3>
         </div>
 
         <div class="versus-container">
-          <!-- Pilihan A -->
           <button type="button" class="choice-card" id="choice-a" data-choice="A">
             <img id="img-a" src="" alt="Pilihan A" />
             <div class="choice-overlay">
@@ -143,7 +147,6 @@
 
           <div class="vs-badge">ATAU</div>
 
-          <!-- Pilihan B -->
           <button type="button" class="choice-card" id="choice-b" data-choice="B">
             <img id="img-b" src="" alt="Pilihan B" />
             <div class="choice-overlay">
@@ -176,7 +179,6 @@
           <p id="res-desc">Kamu hapal luar dalam sama kebiasaan dia!</p>
         </div>
 
-        <!-- Brankas Pesan Rahasia -->
         <div id="vault-box" class="vault-box locked">
           <div class="vault-header">
             <span id="vault-icon">🔒</span>
@@ -186,18 +188,20 @@
         </div>
 
         <div class="story-footer">
-          <span>Screenshot & tag di IG Story!</span>
+          <span>Salin link hasil di bawah & kirim balik ke pembuat kuis!</span>
         </div>
       </div>
 
+      <button type="button" id="btn-share-result" class="btn-primary result-share-btn">Salin Link Hasil untuk Dikirim Balik</button>
+
       <div class="result-actions">
         <button type="button" id="btn-retry" class="btn-secondary">Ulangi Kuis</button>
-        <button type="button" id="btn-create-own" class="btn-primary">Bikin Kuis Versimu</button>
+        <button type="button" id="btn-create-own" class="btn-secondary">Bikin Kuis Baru</button>
       </div>
     </section>
 
   </main>
 
-<script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

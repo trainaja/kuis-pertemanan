@@ -1,3 +1,8 @@
+html[data-start-view="play"] #view-creator,
+html[data-start-view="result"] #view-creator {
+  display: none !important;
+}
+
 /* =========================================================
    1. VARIABEL TEMA 1: NEO-BRUTALISM (Tegas, Kontras, Grid)
 ========================================================= */

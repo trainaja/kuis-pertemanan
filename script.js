@@ -12,7 +12,6 @@ const THEME_LABELS = {
 };
 
 const TEMPLATES = {
-  // TEMA 1: SEHARI-HARI (15 SOAL)
   sehari_hari: [
     { prompt: "Pagi-pagi baru bangun tidur, minuman andalanku apa?", textA: "Tim Kopi", imgA: U("1509042239860-f550ce710b93"), textB: "Tim Matcha / Teh", imgB: U("1515823064-d6e0c04616a7"), answer: "" },
     { prompt: "Urusan sarapan sebelum mulai aktivitas, aku tipe yang mana?", textA: "Sarapan Berat (Nasi)", imgA: U("1512058564366-18510be2db19"), textB: "Roti Ringan / Skip", imgB: U("1525351484163-7529414344d8"), answer: "" },
@@ -30,8 +29,6 @@ const TEMPLATES = {
     { prompt: "Kalau lagi badmood dan butuh cemilan manis, aku pilih apa?", textA: "Es Krim", imgA: U("1497034825429-c343d7c6a68f"), textB: "Cokelat", imgB: U("1511381939415-e44015466834"), answer: "" },
     { prompt: "Kalau diajak main keluar, aku lebih suka suasana jam berapa?", textA: "Siang / Sore Hari", imgA: U("1477959858617-67f85cf4f1df"), textB: "Malam (City Light)", imgB: U("1514565131-fce0801e5785"), answer: "" }
   ],
-
-  // TEMA 2: KEBIASAAN (15 SOAL)
   kebiasaan: [
     { prompt: "Soal jam tidur, kebiasaan asliku kayak gimana?", textA: "Begadang Sampai Pagi", imgA: U("1519681393784-d120267933ba"), textB: "Tidur Awal Bangun Pagi", imgB: U("1470252649378-9c29740c9fa8"), answer: "" },
     { prompt: "Kalau ada chat masuk di HP, responsku biasanya gimana?", textA: "Fast Response", imgA: U("1511707171634-5f897ff02aa9"), textB: "Slow Response / Nanti Dulu", imgB: U("1505693416388-ac5ce068fe85"), answer: "" },
@@ -49,8 +46,6 @@ const TEMPLATES = {
     { prompt: "Kalau ada hal penting yang harus diingat, aku nyatat di mana?", textA: "Buku Catatan / Kertas", imgA: U("1517842645767-c639042777db"), textB: "Notes di HP", imgB: U("1511707171634-5f897ff02aa9"), answer: "" },
     { prompt: "Pas baterai sosialku habis, cara recharge energiku gimana?", textA: "Sendirian di Kamar", imgA: U("1507842217343-583bb7270b66"), textB: "Ketemu & Ngobrol Ramean", imgB: U("1522202176988-66273c2fd55f"), answer: "" }
   ],
-
-  // TEMA 3: HEALING (15 SOAL)
   healing: [
     { prompt: "Kalau libur panjang tiba, destinasi liburan alam impianku ke mana?", textA: "Liburan ke Pantai", imgA: U("1507525428034-b723cf961d3e"), textB: "Naik Gunung", imgB: U("1464822759023-fed622ff2c3b"), answer: "" },
     { prompt: "Soal tempat menginap pas liburan, aku lebih milih yang mana?", textA: "Camping di Tenda", imgA: U("1504280390367-361c6d9f38f4"), textB: "Staycation Nyaman", imgB: U("1505693416388-ac5ce068fe85"), answer: "" },
@@ -68,8 +63,6 @@ const TEMPLATES = {
     { prompt: "Suara alam mana yang paling bikin aku cepat tenang?", textA: "Suara Hujan Deras", imgA: U("1515694346937-94d85e41e6f0"), textB: "Angin & Pepohonan Hutan", imgB: U("1441974231531-c6227db76b6e"), answer: "" },
     { prompt: "Weekend santai di rumah, paling seru bikin apa di dapur?", textA: "Masak Menu Baru", imgA: U("1556910103-1c02745aae4d"), textB: "Pesan Es Krim & Boba", imgB: U("1497034825429-c343d7c6a68f"), answer: "" }
   ],
-
-  // TEMA 4: TUGAS (15 SOAL)
   tugas: [
     { prompt: "Pas dikasih tugas baru, gaya ngerjainku kayak gimana?", textA: "Cicil Jauh Sebelum Deadline", imgA: U("1470252649378-9c29740c9fa8"), textB: "Sistem Kebut Semalam (SKS)", imgB: U("1519681393784-d120267933ba"), answer: "" },
     { prompt: "Kalau disuruh milih jenis tugas, aku jauh lebih suka yang mana?", textA: "Tugas Individu", imgA: U("1498050108023-c5249f4df085"), textB: "Tugas Kelompok", imgB: U("1522202176988-66273c2fd55f"), answer: "" },
@@ -87,8 +80,6 @@ const TEMPLATES = {
     { prompt: "Untuk bahas tugas kelompok, aku lebih suka diskusi lewat apa?", textA: "Ketemu Langsung di Kafe", imgA: U("1554118811-1e0d58224f24"), textB: "Chat / Call di Grup", imgB: U("1511707171634-5f897ff02aa9"), answer: "" },
     { prompt: "Begitu tombol 'Submit' tugas diklik, hal pertama yang aku lakuin?", textA: "Langsung Tidur Balas Dendam", imgA: U("1505693416388-ac5ce068fe85"), textB: "Main Game Buat Refreshing", imgB: U("1542751371-adc38448a05e"), answer: "" }
   ],
-
-  // TEMA 5: HAL RANDOM (15 SOAL)
   random: [
     { prompt: "Kalau dikasih satu kekuatan super secara acak, aku bakal pilih apa?", textA: "Bisa Terbang", imgA: U("1513002749550-c59d786b8e6c"), textB: "Bisa Menghilang", imgB: U("1531259683007-016a7b628fc3"), answer: "" },
     { prompt: "Andai punya mesin waktu sekali pakai, aku pengen pergi ke mana?", textA: "Kembali ke Masa Lalu", imgA: U("1508962914676-134849a727f0"), textB: "Intip Masa Depan", imgB: U("1419242902214-272b3f66ee7a"), answer: "" },
@@ -131,9 +122,6 @@ let friendName = "";
 let isAnswering = false;
 let latestResultLink = "";
 
-// =========================================================
-// 2. HELPER COPY ANTI GAGAL (MENDUKUNG WEBVIEW WA / IG)
-// =========================================================
 function copyTextReliable(text, btnEl, defaultText) {
   const onSuccess = () => {
     btnEl.textContent = "Tersalin!";
@@ -165,9 +153,6 @@ function fallbackCopy(text, callback) {
   document.body.removeChild(temp);
 }
 
-// =========================================================
-// 3. LOGIKA MULTI-TEMA & JUMLAH SOAL
-// =========================================================
 function shuffleArray(arr) {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -243,9 +228,6 @@ document.getElementById("btn-reshuffle").addEventListener("click", () => {
   buildMixedQuestions();
 });
 
-// =========================================================
-// 4. SWITCHER GAYA UI & NAVIGASI VIEW
-// =========================================================
 function applyStyleTheme(themeClass) {
   activeStyleTheme = themeClass;
   document.body.className = themeClass;
@@ -259,6 +241,7 @@ document.querySelectorAll(".theme-btn").forEach(btn => {
 });
 
 function switchView(viewId) {
+  document.documentElement.removeAttribute("data-start-view");
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   document.getElementById(viewId).classList.add("active");
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -382,9 +365,6 @@ document.getElementById("btn-add-question").addEventListener("click", () => {
   renderQuestionEditors();
 });
 
-// =========================================================
-// 5. KOMPRESI SUPER PENDEK (PRESET ID + URL-SAFE BASE64)
-// =========================================================
 const UNSPLASH_PREFIX = "https://images.unsplash.com/photo-";
 const UNSPLASH_SUFFIX = "?w=450&q=75";
 
@@ -410,7 +390,8 @@ function toUrlSafeBase64(str) {
 }
 
 function fromUrlSafeBase64(b64) {
-  let std = b64.replace(/-/g, "+").replace(/_/g, "/");
+  const clean = b64.trim().replace(/[^A-Za-z0-9\-_+/=]/g, "");
+  let std = clean.replace(/-/g, "+").replace(/_/g, "/");
   while (std.length % 4) std += "=";
   const bin = atob(std);
   const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
@@ -509,6 +490,7 @@ document.getElementById("btn-generate").addEventListener("click", () => {
   const fullUrl = `${window.location.origin}${window.location.pathname}?quiz=${currentQuizEncoded}`;
 
   document.getElementById("share-url").value = fullUrl;
+  document.getElementById("open-quiz-link").href = fullUrl;
   document.getElementById("share-box").classList.remove("hidden");
   document.getElementById("url-warning").classList.toggle("hidden", fullUrl.length < 1800);
   activeQuizData = payload;
@@ -519,13 +501,6 @@ document.getElementById("btn-copy").addEventListener("click", (e) => {
   copyTextReliable(val, e.currentTarget, "Salin");
 });
 
-document.getElementById("btn-preview-play").addEventListener("click", () => {
-  if (activeQuizData) setupPlayerIntro(activeQuizData);
-});
-
-// =========================================================
-// 6. LOGIKA BERMAIN TEMAN & KARTU HASIL
-// =========================================================
 function setupPlayerIntro(quizData) {
   activeQuizData = quizData;
   if (currentQuizEncoded) {
@@ -649,8 +624,6 @@ function renderResultScreen(resData) {
 
   const encodedResult = toUrlSafeBase64(JSON.stringify(resData));
   latestResultLink = `${window.location.origin}${window.location.pathname}?res=${encodedResult}`;
-
-  // Otomatis update address bar browser ke link hasil agar aman jika disalin manual
   history.replaceState(null, "", `?res=${encodedResult}`);
 
   const retryBtn = document.getElementById("btn-retry");
@@ -676,9 +649,6 @@ document.getElementById("btn-create-own").addEventListener("click", () => {
   switchView("view-creator");
 });
 
-// =========================================================
-// 7. INISIALISASI LANGSUNG SAAT HALAMAN SIAP
-// =========================================================
 function initApp() {
   const params = new URLSearchParams(window.location.search);
   const hash = window.location.hash;
