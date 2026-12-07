@@ -384,6 +384,12 @@ body.theme-neumorphism .count-btn.active {
   border-radius: var(--radius-card);
   padding: 14px;
   margin-bottom: 14px;
+  transition: border-color 0.2s;
+}
+
+.q-item.missing-answer {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.35);
 }
 
 .q-top {
@@ -459,11 +465,11 @@ body.theme-neumorphism .option-editor {
 }
 
 .option-editor.selected-answer {
-  background: rgba(163, 230, 53, 0.25);
+  background: rgba(163, 230, 53, 0.28);
 }
 
 body.theme-neumorphism .option-editor.selected-answer {
-  background: rgba(16, 185, 129, 0.14);
+  background: rgba(16, 185, 129, 0.16);
 }
 
 .preview-thumb {
@@ -594,6 +600,16 @@ body.theme-brutalism .btn-ghost {
   margin-bottom: 8px;
 }
 
+.url-warning {
+  font-size: 11px;
+  font-weight: 700;
+  color: #b91c1c;
+  background: #fee2e2;
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
 .copy-row {
   display: flex;
   gap: 8px;
@@ -663,7 +679,6 @@ body.theme-neumorphism .progress-bar {
   transition: width 0.3s ease;
 }
 
-/* Kotak Cerita Pengantar di Atas Pilihan */
 .prompt-card {
   background: var(--surface-alt);
   border: var(--border-style);
@@ -709,11 +724,12 @@ body.theme-neumorphism .progress-bar {
   cursor: pointer;
   padding: 0;
   text-align: left;
-  transition: transform 0.15s;
+  transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.choice-card:active {
-  transform: scale(0.98);
+.choice-card.picked {
+  transform: scale(0.97);
+  outline: 4px solid var(--accent-green);
 }
 
 .choice-card img {
@@ -780,7 +796,7 @@ body.theme-neumorphism .progress-bar {
   border-radius: 24px;
   padding: 24px 18px;
   text-align: center;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .story-brand {
@@ -881,6 +897,10 @@ body.theme-neumorphism .vault-box.unlocked {
   font-size: 11px;
   font-weight: 700;
   color: var(--text-muted);
+}
+
+.result-share-btn {
+  margin-bottom: 10px;
 }
 
 .result-actions {
