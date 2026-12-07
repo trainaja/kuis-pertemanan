@@ -1,5 +1,5 @@
 // =========================================================
-// 1. HELPER FOTO & 5 TEMPLATE TEMA (75 SOAL + CERITA PENGANTAR)
+// 1. HELPER FOTO & 5 TEMPLATE TEMA (75 SOAL TANPA JAWABAN DEFAULT)
 // =========================================================
 const U = (id) => `https://images.unsplash.com/photo-${id}?w=450&q=75`;
 
@@ -14,114 +14,116 @@ const THEME_LABELS = {
 const TEMPLATES = {
   // TEMA 1: SEHARI-HARI (15 SOAL)
   sehari_hari: [
-    { prompt: "Pagi-pagi baru bangun tidur, minuman andalanku apa?", textA: "Tim Kopi", imgA: U("1509042239860-f550ce710b93"), textB: "Tim Matcha / Teh", imgB: U("1515823064-d6e0c04616a7"), answer: "A" },
-    { prompt: "Urusan sarapan sebelum mulai aktivitas, aku tipe yang mana?", textA: "Sarapan Berat (Nasi)", imgA: U("1512058564366-18510be2db19"), textB: "Roti Ringan / Skip", imgB: U("1525351484163-7529414344d8"), answer: "A" },
-    { prompt: "Pas jam makan siang tapi mager keluar rumah, aku ngapain?", textA: "Pesan Makan Online", imgA: U("1526367790999-0150786686a2"), textB: "Masak Sendiri di Dapur", imgB: U("1556910103-1c02745aae4d"), answer: "A" },
-    { prompt: "Kalau lagi jajan, selera lidahku lebih condong ke rasa apa?", textA: "Makanan Pedas", imgA: U("1588166524941-3bf61a9c41db"), textB: "Makanan Manis", imgB: U("1551024601-bec78aea704b"), answer: "A" },
-    { prompt: "Lagi pengen makan mie instan, aku tim yang mana?", textA: "Mie Rebus / Kuah", imgA: U("1569718212165-3a8278d5f624"), textB: "Mie Goreng", imgB: U("1585032226651-759b368d7246"), answer: "B" },
-    { prompt: "Kalau pergi keluar jarak dekat, aku lebih nyaman naik apa?", textA: "Naik Motor", imgA: U("1558981403-c5f9899a28bc"), textB: "Naik Kereta / Umum", imgB: U("1474487548417-781cb71495f3"), answer: "A" },
-    { prompt: "Pas waktu luang sore hari, aku paling betah di mana?", textA: "Nongkrong di Kafe", imgA: U("1554118811-1e0d58224f24"), textB: "Rebahan di Kasur", imgB: U("1505693416388-ac5ce068fe85"), answer: "B" },
-    { prompt: "Abis makan berat, minuman penyegar favoritku apa?", textA: "Air Putih Dingin", imgA: U("1548839140-29a749e1cf4d"), textB: "Boba / Minuman Manis", imgB: U("1558857563-b371033873b8"), answer: "A" },
-    { prompt: "Lagi pengen fast food bareng teman, aku bakal pesan apa?", textA: "Burger", imgA: U("1568901346375-23c9450c58cd"), textB: "Pizza", imgB: U("1513104890138-7c749659a591"), answer: "A" },
-    { prompt: "Kalau butuh beli baju atau barang baru, gayaku gimana?", textA: "Checkout Online di HP", imgA: U("1511707171634-5f897ff02aa9"), textB: "Keliling Mall Langsung", imgB: U("1555529669-e69e7aa0ba9a"), answer: "A" },
-    { prompt: "Pas lagi dengerin lagu favorit di kamar, aku pakai apa?", textA: "Pakai Headset", imgA: U("1505740420928-5e560c06d30e"), textB: "Setel Speaker Kencang", imgB: U("1459749411175-04bf5292ceea"), answer: "A" },
-    { prompt: "Suasana cuaca sehari-hari yang paling bikin mood naik?", textA: "Cerah Berawan", imgA: U("1513002749550-c59d786b8e6c"), textB: "Hujan Adem", imgB: U("1515694346937-94d85e41e6f0"), answer: "B" },
-    { prompt: "Hiburan wajibku sebelum tidur malam biasanya ngapain?", textA: "Nonton Film / Series", imgA: U("1522869635100-9f4c5e86aa37"), textB: "Main Game", imgB: U("1542751371-adc38448a05e"), answer: "A" },
-    { prompt: "Kalau lagi badmood dan butuh cemilan manis, aku pilih apa?", textA: "Es Krim", imgA: U("1497034825429-c343d7c6a68f"), textB: "Cokelat", imgB: U("1511381939415-e44015466834"), answer: "A" },
-    { prompt: "Kalau diajak main keluar, aku lebih suka suasana jam berapa?", textA: "Siang / Sore Hari", imgA: U("1477959858617-67f85cf4f1df"), textB: "Malam (City Light)", imgB: U("1514565131-fce0801e5785"), answer: "B" }
+    { prompt: "Pagi-pagi baru bangun tidur, minuman andalanku apa?", textA: "Tim Kopi", imgA: U("1509042239860-f550ce710b93"), textB: "Tim Matcha / Teh", imgB: U("1515823064-d6e0c04616a7"), answer: "" },
+    { prompt: "Urusan sarapan sebelum mulai aktivitas, aku tipe yang mana?", textA: "Sarapan Berat (Nasi)", imgA: U("1512058564366-18510be2db19"), textB: "Roti Ringan / Skip", imgB: U("1525351484163-7529414344d8"), answer: "" },
+    { prompt: "Pas jam makan siang tapi mager keluar rumah, aku ngapain?", textA: "Pesan Makan Online", imgA: U("1526367790999-0150786686a2"), textB: "Masak Sendiri di Dapur", imgB: U("1556910103-1c02745aae4d"), answer: "" },
+    { prompt: "Kalau lagi jajan, selera lidahku lebih condong ke rasa apa?", textA: "Makanan Pedas", imgA: U("1588166524941-3bf61a9c41db"), textB: "Makanan Manis", imgB: U("1551024601-bec78aea704b"), answer: "" },
+    { prompt: "Lagi pengen makan mie instan, aku tim yang mana?", textA: "Mie Rebus / Kuah", imgA: U("1569718212165-3a8278d5f624"), textB: "Mie Goreng", imgB: U("1585032226651-759b368d7246"), answer: "" },
+    { prompt: "Kalau pergi keluar jarak dekat, aku lebih nyaman naik apa?", textA: "Naik Motor", imgA: U("1558981403-c5f9899a28bc"), textB: "Naik Kereta / Umum", imgB: U("1474487548417-781cb71495f3"), answer: "" },
+    { prompt: "Pas waktu luang sore hari, aku paling betah di mana?", textA: "Nongkrong di Kafe", imgA: U("1554118811-1e0d58224f24"), textB: "Rebahan di Kasur", imgB: U("1505693416388-ac5ce068fe85"), answer: "" },
+    { prompt: "Abis makan berat, minuman penyegar favoritku apa?", textA: "Air Putih Dingin", imgA: U("1548839140-29a749e1cf4d"), textB: "Boba / Minuman Manis", imgB: U("1558857563-b371033873b8"), answer: "" },
+    { prompt: "Lagi pengen fast food bareng teman, aku bakal pesan apa?", textA: "Burger", imgA: U("1568901346375-23c9450c58cd"), textB: "Pizza", imgB: U("1513104890138-7c749659a591"), answer: "" },
+    { prompt: "Kalau butuh beli baju atau barang baru, gayaku gimana?", textA: "Checkout Online di HP", imgA: U("1511707171634-5f897ff02aa9"), textB: "Keliling Mall Langsung", imgB: U("1555529669-e69e7aa0ba9a"), answer: "" },
+    { prompt: "Pas lagi dengerin lagu favorit di kamar, aku pakai apa?", textA: "Pakai Headset", imgA: U("1505740420928-5e560c06d30e"), textB: "Setel Speaker Kencang", imgB: U("1459749411175-04bf5292ceea"), answer: "" },
+    { prompt: "Suasana cuaca sehari-hari yang paling bikin mood naik?", textA: "Cerah Berawan", imgA: U("1513002749550-c59d786b8e6c"), textB: "Hujan Adem", imgB: U("1515694346937-94d85e41e6f0"), answer: "" },
+    { prompt: "Hiburan wajibku sebelum tidur malam biasanya ngapain?", textA: "Nonton Film / Series", imgA: U("1522869635100-9f4c5e86aa37"), textB: "Main Game", imgB: U("1542751371-adc38448a05e"), answer: "" },
+    { prompt: "Kalau lagi badmood dan butuh cemilan manis, aku pilih apa?", textA: "Es Krim", imgA: U("1497034825429-c343d7c6a68f"), textB: "Cokelat", imgB: U("1511381939415-e44015466834"), answer: "" },
+    { prompt: "Kalau diajak main keluar, aku lebih suka suasana jam berapa?", textA: "Siang / Sore Hari", imgA: U("1477959858617-67f85cf4f1df"), textB: "Malam (City Light)", imgB: U("1514565131-fce0801e5785"), answer: "" }
   ],
 
   // TEMA 2: KEBIASAAN (15 SOAL)
   kebiasaan: [
-    { prompt: "Soal jam tidur, kebiasaan asliku kayak gimana?", textA: "Begadang Sampai Pagi", imgA: U("1519681393784-d120267933ba"), textB: "Tidur Awal Bangun Pagi", imgB: U("1470252649378-9c29740c9fa8"), answer: "A" },
-    { prompt: "Kalau ada chat masuk di HP, responsku biasanya gimana?", textA: "Fast Response", imgA: U("1511707171634-5f897ff02aa9"), textB: "Slow Response / Nanti Dulu", imgB: U("1505693416388-ac5ce068fe85"), answer: "A" },
-    { prompt: "Kebiasaanku pas pasang alarm buat bangun pagi gimana?", textA: "Alarm Bunyi 10 Kali", imgA: U("1508962914676-134849a727f0"), textB: "Sekali Bunyi Langsung Melek", imgB: U("1470252649378-9c29740c9fa8"), answer: "A" },
-    { prompt: "Kondisi meja belajar atau meja kerjaku sehari-hari gimana?", textA: "Rapi & Teratur", imgA: U("1518455027359-f3f8164ba6bd"), textB: "Berantakan Tapi Hafal", imgB: U("1498050108023-c5249f4df085"), answer: "B" },
-    { prompt: "Pas lagi hangout bareng teman, peranku biasanya jadi apa?", textA: "Tukang Foto (Kameramen)", imgA: U("1516035069371-29a1b244cc32"), textB: "Jarang Foto / Pemalu", imgB: U("1514565131-fce0801e5785"), answer: "A" },
-    { prompt: "Kalau lagi nonton film panjang di rumah, aku seringnya gimana?", textA: "Tamat Sampai Credit", imgA: U("1522869635100-9f4c5e86aa37"), textB: "Ketiduran di Tengah Jalan", imgB: U("1505693416388-ac5ce068fe85"), answer: "A" },
-    { prompt: "Pertanyaan klasik: kalau makan bubur ayam, aku tim mana?", textA: "Bubur Diaduk", imgA: U("1512058564366-18510be2db19"), textB: "Bubur Nggak Diaduk", imgB: U("1547592180-85f173990554"), answer: "B" },
-    { prompt: "Kebiasaanku soal minum air putih kalau lagi pergi keluar?", textA: "Wajib Bawa Tumbler", imgA: U("1548839140-29a749e1cf4d"), textB: "Beli di Jalan Kalau Haus", imgB: U("1558857563-b371033873b8"), answer: "A" },
-    { prompt: "Kalau ketemu hewan lucu di jalan, aku paling gemas sama apa?", textA: "Kucing", imgA: U("1514888286974-6c03e2ca1dba"), textB: "Anjing", imgB: U("1543466835-00a7907e9de1"), answer: "A" },
-    { prompt: "Kebiasaanku pas dengerin musik di aplikasi streaming?", textA: "Putar Lagu Itu-Itu Aja", imgA: U("1505740420928-5e560c06d30e"), textB: "Eksplor Playlist Baru", imgB: U("1510915361894-db8b60106cb1"), answer: "A" },
-    { prompt: "Kalau ada janjian ketemu jam 4 sore, aku biasanya datang jam berapa?", textA: "Datang Lebih Awal", imgA: U("1508962914676-134849a727f0"), textB: "Mepet / Ngaret Dikit", imgB: U("1477959858617-67f85cf4f1df"), answer: "A" },
-    { prompt: "Pas tengah malam perut tiba-tiba bunyi, aku ngapain?", textA: "Langsung Bikin Mie / Ngemil", imgA: U("1569718212165-3a8278d5f624"), textB: "Tahan Sampai Pagi", imgB: U("1548839140-29a749e1cf4d"), answer: "A" },
-    { prompt: "Kalau mau cerita panjang ke teman, aku lebih nyaman lewat apa?", textA: "Telepon / Voice Note", imgA: U("1511707171634-5f897ff02aa9"), textB: "Ketik Chat Panjang", imgB: U("1498050108023-c5249f4df085"), answer: "B" },
-    { prompt: "Kalau ada hal penting yang harus diingat, aku nyatat di mana?", textA: "Buku Catatan / Kertas", imgA: U("1517842645767-c639042777db"), textB: "Notes di HP", imgB: U("1511707171634-5f897ff02aa9"), answer: "B" },
-    { prompt: "Pas baterai sosialku habis, cara recharge energiku gimana?", textA: "Sendirian di Kamar", imgA: U("1507842217343-583bb7270b66"), textB: "Ketemu & Ngobrol Ramean", imgB: U("1522202176988-66273c2fd55f"), answer: "A" }
+    { prompt: "Soal jam tidur, kebiasaan asliku kayak gimana?", textA: "Begadang Sampai Pagi", imgA: U("1519681393784-d120267933ba"), textB: "Tidur Awal Bangun Pagi", imgB: U("1470252649378-9c29740c9fa8"), answer: "" },
+    { prompt: "Kalau ada chat masuk di HP, responsku biasanya gimana?", textA: "Fast Response", imgA: U("1511707171634-5f897ff02aa9"), textB: "Slow Response / Nanti Dulu", imgB: U("1505693416388-ac5ce068fe85"), answer: "" },
+    { prompt: "Kebiasaanku pas pasang alarm buat bangun pagi gimana?", textA: "Alarm Bunyi 10 Kali", imgA: U("1508962914676-134849a727f0"), textB: "Sekali Bunyi Langsung Melek", imgB: U("1470252649378-9c29740c9fa8"), answer: "" },
+    { prompt: "Kondisi meja belajar atau meja kerjaku sehari-hari gimana?", textA: "Rapi & Teratur", imgA: U("1518455027359-f3f8164ba6bd"), textB: "Berantakan Tapi Hafal", imgB: U("1498050108023-c5249f4df085"), answer: "" },
+    { prompt: "Pas lagi hangout bareng teman, peranku biasanya jadi apa?", textA: "Tukang Foto (Kameramen)", imgA: U("1516035069371-29a1b244cc32"), textB: "Jarang Foto / Pemalu", imgB: U("1514565131-fce0801e5785"), answer: "" },
+    { prompt: "Kalau lagi nonton film panjang di rumah, aku seringnya gimana?", textA: "Tamat Sampai Credit", imgA: U("1522869635100-9f4c5e86aa37"), textB: "Ketiduran di Tengah Jalan", imgB: U("1505693416388-ac5ce068fe85"), answer: "" },
+    { prompt: "Pertanyaan klasik: kalau makan bubur ayam, aku tim mana?", textA: "Bubur Diaduk", imgA: U("1512058564366-18510be2db19"), textB: "Bubur Nggak Diaduk", imgB: U("1547592180-85f173990554"), answer: "" },
+    { prompt: "Kebiasaanku soal minum air putih kalau lagi pergi keluar?", textA: "Wajib Bawa Tumbler", imgA: U("1548839140-29a749e1cf4d"), textB: "Beli di Jalan Kalau Haus", imgB: U("1558857563-b371033873b8"), answer: "" },
+    { prompt: "Kalau ketemu hewan lucu di jalan, aku paling gemas sama apa?", textA: "Kucing", imgA: U("1514888286974-6c03e2ca1dba"), textB: "Anjing", imgB: U("1543466835-00a7907e9de1"), answer: "" },
+    { prompt: "Kebiasaanku pas dengerin musik di aplikasi streaming?", textA: "Putar Lagu Itu-Itu Aja", imgA: U("1505740420928-5e560c06d30e"), textB: "Eksplor Playlist Baru", imgB: U("1510915361894-db8b60106cb1"), answer: "" },
+    { prompt: "Kalau ada janjian ketemu jam 4 sore, aku biasanya datang jam berapa?", textA: "Datang Lebih Awal", imgA: U("1508962914676-134849a727f0"), textB: "Mepet / Ngaret Dikit", imgB: U("1477959858617-67f85cf4f1df"), answer: "" },
+    { prompt: "Pas tengah malam perut tiba-tiba bunyi, aku ngapain?", textA: "Langsung Bikin Mie / Ngemil", imgA: U("1569718212165-3a8278d5f624"), textB: "Tahan Sampai Pagi", imgB: U("1548839140-29a749e1cf4d"), answer: "" },
+    { prompt: "Kalau mau cerita panjang ke teman, aku lebih nyaman lewat apa?", textA: "Telepon / Voice Note", imgA: U("1511707171634-5f897ff02aa9"), textB: "Ketik Chat Panjang", imgB: U("1498050108023-c5249f4df085"), answer: "" },
+    { prompt: "Kalau ada hal penting yang harus diingat, aku nyatat di mana?", textA: "Buku Catatan / Kertas", imgA: U("1517842645767-c639042777db"), textB: "Notes di HP", imgB: U("1511707171634-5f897ff02aa9"), answer: "" },
+    { prompt: "Pas baterai sosialku habis, cara recharge energiku gimana?", textA: "Sendirian di Kamar", imgA: U("1507842217343-583bb7270b66"), textB: "Ketemu & Ngobrol Ramean", imgB: U("1522202176988-66273c2fd55f"), answer: "" }
   ],
 
   // TEMA 3: HEALING (15 SOAL)
   healing: [
-    { prompt: "Kalau libur panjang tiba, destinasi liburan alam impianku ke mana?", textA: "Liburan ke Pantai", imgA: U("1507525428034-b723cf961d3e"), textB: "Naik Gunung", imgB: U("1464822759023-fed622ff2c3b"), answer: "A" },
-    { prompt: "Soal tempat menginap pas liburan, aku lebih milih yang mana?", textA: "Camping di Tenda", imgA: U("1504280390367-361c6d9f38f4"), textB: "Staycation Nyaman", imgB: U("1505693416388-ac5ce068fe85"), answer: "B" },
-    { prompt: "Momen langit favoritku pas lagi liburan di alam terbuka?", textA: "Kejar Sunrise Pagi", imgA: U("1470252649378-9c29740c9fa8"), textB: "Nikmatin Sunset Sore", imgB: U("1495616811223-4d98c6e9c869"), answer: "B" },
-    { prompt: "Kalau weekend libur di kota, hiburan favoritku ngapain?", textA: "Nonton Konser Musik", imgA: U("1459749411175-04bf5292ceea"), textB: "Maraton Film di Rumah", imgB: U("1522869635100-9f4c5e86aa37"), answer: "B" },
-    { prompt: "Untuk perjalanan santai keluar kota, aku paling suka naik apa?", textA: "Roadtrip Naik Kereta", imgA: U("1474487548417-781cb71495f3"), textB: "Motoran / Gowes Santai", imgB: U("1558981403-c5f9899a28bc"), answer: "A" },
-    { prompt: "Spot santai sore hari yang paling ampuh buat hilangin stres?", textA: "Ngopi di Kafe Estetik", imgA: U("1554118811-1e0d58224f24"), textB: "Piknik di Taman Hijau", imgB: U("1441974231531-c6227db76b6e"), answer: "A" },
-    { prompt: "Kalau lagi capek banget sama rutinitas, aku butuh healing yang gimana?", textA: "Solo Healing (Me Time)", imgA: U("1505740420928-5e560c06d30e"), textB: "Healing Bareng Circle", imgB: U("1522202176988-66273c2fd55f"), answer: "A" },
-    { prompt: "Libur seharian tanpa keluar rumah, paling enak ngapain?", textA: "Main Game Sepuasnya", imgA: U("1542751371-adc38448a05e"), textB: "Tidur Seharian", imgB: U("1505693416388-ac5ce068fe85"), answer: "B" },
-    { prompt: "Aktivitas kreatif yang paling bikin pikiranku rileks?", textA: "Melukis / Bikin Karya", imgA: U("1460661419201-fd4cecdf8a8b"), textB: "Main Alat Musik", imgB: U("1510915361894-db8b60106cb1"), answer: "A" },
-    { prompt: "Kalau jalan-jalan santai sendirian, aku lebih suka ngapain?", textA: "Baca Buku di Tempat Tenang", imgA: U("1507842217343-583bb7270b66"), textB: "Hunting Foto Jalanan", imgB: U("1516035069371-29a1b244cc32"), answer: "B" },
-    { prompt: "Pemandangan malam hari yang paling bikin aku betah lama-lama?", textA: "Lihat Bintang di Alam", imgA: U("1419242902214-272b3f66ee7a"), textB: "City Light dari Atas Bukit", imgB: U("1514565131-fce0801e5785"), answer: "A" },
-    { prompt: "Kalau lagi wisata kuliner pas liburan, aku nyari apa dulu?", textA: "Jajanan Kaki Lima Gurih", imgA: U("1569718212165-3a8278d5f624"), textB: "Kafe Dessert Manis", imgB: U("1551024601-bec78aea704b"), answer: "A" },
-    { prompt: "Cara self-reward favoritku setelah lewatin minggu yang berat?", textA: "Checkout Barang Wishlist", imgA: U("1555529669-e69e7aa0ba9a"), textB: "Nabung Buat Trip Jauh", imgB: U("1507525428034-b723cf961d3e"), answer: "A" },
-    { prompt: "Suara alam mana yang paling bikin aku cepat tenang?", textA: "Suara Hujan Deras", imgA: U("1515694346937-94d85e41e6f0"), textB: "Angin & Pepohonan Hutan", imgB: U("1441974231531-c6227db76b6e"), answer: "A" },
-    { prompt: "Weekend santai di rumah, paling seru bikin apa di dapur?", textA: "Masak Menu Baru", imgA: U("1556910103-1c02745aae4d"), textB: "Pesan Es Krim & Boba", imgB: U("1497034825429-c343d7c6a68f"), answer: "B" }
+    { prompt: "Kalau libur panjang tiba, destinasi liburan alam impianku ke mana?", textA: "Liburan ke Pantai", imgA: U("1507525428034-b723cf961d3e"), textB: "Naik Gunung", imgB: U("1464822759023-fed622ff2c3b"), answer: "" },
+    { prompt: "Soal tempat menginap pas liburan, aku lebih milih yang mana?", textA: "Camping di Tenda", imgA: U("1504280390367-361c6d9f38f4"), textB: "Staycation Nyaman", imgB: U("1505693416388-ac5ce068fe85"), answer: "" },
+    { prompt: "Momen langit favoritku pas lagi liburan di alam terbuka?", textA: "Kejar Sunrise Pagi", imgA: U("1470252649378-9c29740c9fa8"), textB: "Nikmatin Sunset Sore", imgB: U("1495616811223-4d98c6e9c869"), answer: "" },
+    { prompt: "Kalau weekend libur di kota, hiburan favoritku ngapain?", textA: "Nonton Konser Musik", imgA: U("1459749411175-04bf5292ceea"), textB: "Maraton Film di Rumah", imgB: U("1522869635100-9f4c5e86aa37"), answer: "" },
+    { prompt: "Untuk perjalanan santai keluar kota, aku paling suka naik apa?", textA: "Roadtrip Naik Kereta", imgA: U("1474487548417-781cb71495f3"), textB: "Motoran / Gowes Santai", imgB: U("1558981403-c5f9899a28bc"), answer: "" },
+    { prompt: "Spot santai sore hari yang paling ampuh buat hilangin stres?", textA: "Ngopi di Kafe Estetik", imgA: U("1554118811-1e0d58224f24"), textB: "Piknik di Taman Hijau", imgB: U("1441974231531-c6227db76b6e"), answer: "" },
+    { prompt: "Kalau lagi capek banget sama rutinitas, aku butuh healing yang gimana?", textA: "Solo Healing (Me Time)", imgA: U("1505740420928-5e560c06d30e"), textB: "Healing Bareng Circle", imgB: U("1522202176988-66273c2fd55f"), answer: "" },
+    { prompt: "Libur seharian tanpa keluar rumah, paling enak ngapain?", textA: "Main Game Sepuasnya", imgA: U("1542751371-adc38448a05e"), textB: "Tidur Seharian", imgB: U("1505693416388-ac5ce068fe85"), answer: "" },
+    { prompt: "Aktivitas kreatif yang paling bikin pikiranku rileks?", textA: "Melukis / Bikin Karya", imgA: U("1460661419201-fd4cecdf8a8b"), textB: "Main Alat Musik", imgB: U("1510915361894-db8b60106cb1"), answer: "" },
+    { prompt: "Kalau jalan-jalan santai sendirian, aku lebih suka ngapain?", textA: "Baca Buku di Tempat Tenang", imgA: U("1507842217343-583bb7270b66"), textB: "Hunting Foto Jalanan", imgB: U("1516035069371-29a1b244cc32"), answer: "" },
+    { prompt: "Pemandangan malam hari yang paling bikin aku betah lama-lama?", textA: "Lihat Bintang di Alam", imgA: U("1419242902214-272b3f66ee7a"), textB: "City Light dari Atas Bukit", imgB: U("1514565131-fce0801e5785"), answer: "" },
+    { prompt: "Kalau lagi wisata kuliner pas liburan, aku nyari apa dulu?", textA: "Jajanan Kaki Lima Gurih", imgA: U("1569718212165-3a8278d5f624"), textB: "Kafe Dessert Manis", imgB: U("1551024601-bec78aea704b"), answer: "" },
+    { prompt: "Cara self-reward favoritku setelah lewatin minggu yang berat?", textA: "Checkout Barang Wishlist", imgA: U("1555529669-e69e7aa0ba9a"), textB: "Nabung Buat Trip Jauh", imgB: U("1507525428034-b723cf961d3e"), answer: "" },
+    { prompt: "Suara alam mana yang paling bikin aku cepat tenang?", textA: "Suara Hujan Deras", imgA: U("1515694346937-94d85e41e6f0"), textB: "Angin & Pepohonan Hutan", imgB: U("1441974231531-c6227db76b6e"), answer: "" },
+    { prompt: "Weekend santai di rumah, paling seru bikin apa di dapur?", textA: "Masak Menu Baru", imgA: U("1556910103-1c02745aae4d"), textB: "Pesan Es Krim & Boba", imgB: U("1497034825429-c343d7c6a68f"), answer: "" }
   ],
 
   // TEMA 4: TUGAS (15 SOAL)
   tugas: [
-    { prompt: "Pas dikasih tugas baru, gaya ngerjainku kayak gimana?", textA: "Cicil Jauh Sebelum Deadline", imgA: U("1470252649378-9c29740c9fa8"), textB: "Sistem Kebut Semalam (SKS)", imgB: U("1519681393784-d120267933ba"), answer: "B" },
-    { prompt: "Kalau disuruh milih jenis tugas, aku jauh lebih suka yang mana?", textA: "Tugas Individu", imgA: U("1498050108023-c5249f4df085"), textB: "Tugas Kelompok", imgB: U("1522202176988-66273c2fd55f"), answer: "A" },
-    { prompt: "Suasana ruangan yang paling bikin aku fokus ngerjain tugas?", textA: "Sambil Dengerin Lagu", imgA: U("1505740420928-5e560c06d30e"), textB: "Wajib Hening Total", imgB: U("1507842217343-583bb7270b66"), answer: "A" },
-    { prompt: "Tempat paling produktif buat aku nyelesain tugas?", textA: "Nugas di Kafe", imgA: U("1554118811-1e0d58224f24"), textB: "Nugas di Meja Kamar", imgB: U("1518455027359-f3f8164ba6bd"), answer: "B" },
-    { prompt: "Amunisi wajib di meja biar nggak ngantuk pas nugas?", textA: "Kopi / Minuman Kafein", imgA: U("1509042239860-f550ce710b93"), textB: "Cemilan Manis / Cokelat", imgB: U("1511381939415-e44015466834"), answer: "A" },
-    { prompt: "Untuk ngerjain catatan atau rangkuman, aku lebih nyaman gimana?", textA: "Ngetik di Laptop", imgA: U("1498050108023-c5249f4df085"), textB: "Nulis Tangan di Buku", imgB: U("1517842645767-c639042777db"), answer: "A" },
-    { prompt: "Di dalam kerja kelompok, aku biasanya ambil bagian apa?", textA: "Koordinator / Pembagi Tugas", imgA: U("1522202176988-66273c2fd55f"), textB: "Bagian Cari Materi / Edit", imgB: U("1456513080510-7bf3a84b82f8"), answer: "B" },
-    { prompt: "Kalau disuruh milih bentuk ujian, aku mending yang mana?", textA: "Presentasi di Depan", imgA: U("1522202176988-66273c2fd55f"), textB: "Bikin Makalah Tertulis", imgB: U("1456513080510-7bf3a84b82f8"), answer: "B" },
-    { prompt: "Jam otak paling encer buat belajar atau mikir ide menurutku?", textA: "Tengah Malam", imgA: U("1519681393784-d120267933ba"), textB: "Subuh / Pagi Hari", imgB: U("1470252649378-9c29740c9fa8"), answer: "A" },
-    { prompt: "Pas bikin slide presentasi, mana yang aku kerjain duluan?", textA: "Desain Template Estetik", imgA: U("1460661419201-fd4cecdf8a8b"), textB: "Isi Teks Beres Dulu", imgB: U("1517842645767-c639042777db"), answer: "A" },
-    { prompt: "Sumber referensi utama kalau aku lagi nyari bahan materi?", textA: "Baca Buku Fisik", imgA: U("1456513080510-7bf3a84b82f8"), textB: "Browsing di Internet", imgB: U("1498050108023-c5249f4df085"), answer: "B" },
-    { prompt: "Tampilan buku catatanku kalau lagi belajar kayak gimana?", textA: "Warna-Warni Estetik", imgA: U("1460661419201-fd4cecdf8a8b"), textB: "Polos Singkat Yang Penting Paham", imgB: U("1517842645767-c639042777db"), answer: "B" },
-    { prompt: "Ritme kerjaku pas lagi ngerjain tugas panjang?", textA: "Istirahat Tiap 30 Menit", imgA: U("1508962914676-134849a727f0"), textB: "Gas Terus Sampai Kelar", imgB: U("1518455027359-f3f8164ba6bd"), answer: "B" },
-    { prompt: "Untuk bahas tugas kelompok, aku lebih suka diskusi lewat apa?", textA: "Ketemu Langsung di Kafe", imgA: U("1554118811-1e0d58224f24"), textB: "Chat / Call di Grup", imgB: U("1511707171634-5f897ff02aa9"), answer: "B" },
-    { prompt: "Begitu tombol 'Submit' tugas diklik, hal pertama yang aku lakuin?", textA: "Langsung Tidur Balas Dendam", imgA: U("1505693416388-ac5ce068fe85"), textB: "Main Game Buat Refreshing", imgB: U("1542751371-adc38448a05e"), answer: "A" }
+    { prompt: "Pas dikasih tugas baru, gaya ngerjainku kayak gimana?", textA: "Cicil Jauh Sebelum Deadline", imgA: U("1470252649378-9c29740c9fa8"), textB: "Sistem Kebut Semalam (SKS)", imgB: U("1519681393784-d120267933ba"), answer: "" },
+    { prompt: "Kalau disuruh milih jenis tugas, aku jauh lebih suka yang mana?", textA: "Tugas Individu", imgA: U("1498050108023-c5249f4df085"), textB: "Tugas Kelompok", imgB: U("1522202176988-66273c2fd55f"), answer: "" },
+    { prompt: "Suasana ruangan yang paling bikin aku fokus ngerjain tugas?", textA: "Sambil Dengerin Lagu", imgA: U("1505740420928-5e560c06d30e"), textB: "Wajib Hening Total", imgB: U("1507842217343-583bb7270b66"), answer: "" },
+    { prompt: "Tempat paling produktif buat aku nyelesain tugas?", textA: "Nugas di Kafe", imgA: U("1554118811-1e0d58224f24"), textB: "Nugas di Meja Kamar", imgB: U("1518455027359-f3f8164ba6bd"), answer: "" },
+    { prompt: "Amunisi wajib di meja biar nggak ngantuk pas nugas?", textA: "Kopi / Minuman Kafein", imgA: U("1509042239860-f550ce710b93"), textB: "Cemilan Manis / Cokelat", imgB: U("1511381939415-e44015466834"), answer: "" },
+    { prompt: "Untuk ngerjain catatan atau rangkuman, aku lebih nyaman gimana?", textA: "Ngetik di Laptop", imgA: U("1498050108023-c5249f4df085"), textB: "Nulis Tangan di Buku", imgB: U("1517842645767-c639042777db"), answer: "" },
+    { prompt: "Di dalam kerja kelompok, aku biasanya ambil bagian apa?", textA: "Koordinator / Pembagi Tugas", imgA: U("1522202176988-66273c2fd55f"), textB: "Bagian Cari Materi / Edit", imgB: U("1456513080510-7bf3a84b82f8"), answer: "" },
+    { prompt: "Kalau disuruh milih bentuk ujian, aku mending yang mana?", textA: "Presentasi di Depan", imgA: U("1522202176988-66273c2fd55f"), textB: "Bikin Makalah Tertulis", imgB: U("1456513080510-7bf3a84b82f8"), answer: "" },
+    { prompt: "Jam otak paling encer buat belajar atau mikir ide menurutku?", textA: "Tengah Malam", imgA: U("1519681393784-d120267933ba"), textB: "Subuh / Pagi Hari", imgB: U("1470252649378-9c29740c9fa8"), answer: "" },
+    { prompt: "Pas bikin slide presentasi, mana yang aku kerjain duluan?", textA: "Desain Template Estetik", imgA: U("1460661419201-fd4cecdf8a8b"), textB: "Isi Teks Beres Dulu", imgB: U("1517842645767-c639042777db"), answer: "" },
+    { prompt: "Sumber referensi utama kalau aku lagi nyari bahan materi?", textA: "Baca Buku Fisik", imgA: U("1456513080510-7bf3a84b82f8"), textB: "Browsing di Internet", imgB: U("1498050108023-c5249f4df085"), answer: "" },
+    { prompt: "Tampilan buku catatanku kalau lagi belajar kayak gimana?", textA: "Warna-Warni Estetik", imgA: U("1460661419201-fd4cecdf8a8b"), textB: "Polos Singkat Yang Penting Paham", imgB: U("1517842645767-c639042777db"), answer: "" },
+    { prompt: "Ritme kerjaku pas lagi ngerjain tugas panjang?", textA: "Istirahat Tiap 30 Menit", imgA: U("1508962914676-134849a727f0"), textB: "Gas Terus Sampai Kelar", imgB: U("1518455027359-f3f8164ba6bd"), answer: "" },
+    { prompt: "Untuk bahas tugas kelompok, aku lebih suka diskusi lewat apa?", textA: "Ketemu Langsung di Kafe", imgA: U("1554118811-1e0d58224f24"), textB: "Chat / Call di Grup", imgB: U("1511707171634-5f897ff02aa9"), answer: "" },
+    { prompt: "Begitu tombol 'Submit' tugas diklik, hal pertama yang aku lakuin?", textA: "Langsung Tidur Balas Dendam", imgA: U("1505693416388-ac5ce068fe85"), textB: "Main Game Buat Refreshing", imgB: U("1542751371-adc38448a05e"), answer: "" }
   ],
 
   // TEMA 5: HAL RANDOM (15 SOAL)
   random: [
-    { prompt: "Kalau dikasih satu kekuatan super secara acak, aku bakal pilih apa?", textA: "Bisa Terbang", imgA: U("1513002749550-c59d786b8e6c"), textB: "Bisa Menghilang", imgB: U("1531259683007-016a7b628fc3"), answer: "A" },
-    { prompt: "Andai punya mesin waktu sekali pakai, aku pengen pergi ke mana?", textA: "Kembali ke Masa Lalu", imgA: U("1508962914676-134849a727f0"), textB: "Intip Masa Depan", imgB: U("1419242902214-272b3f66ee7a"), answer: "B" },
-    { prompt: "Kalau harus pindah tempat tinggal ke dunia baru, aku pilih mana?", textA: "Stasiun Luar Angkasa", imgA: U("1419242902214-272b3f66ee7a"), textB: "Kota Bawah Laut", imgB: U("1507525428034-b723cf961d3e"), answer: "A" },
-    { prompt: "Peliharaan ajaib mana yang paling seru buat nemenin aku di rumah?", textA: "Kucing Bisa Ngomong", imgA: U("1514888286974-6c03e2ca1dba"), textB: "Anjing Bisa Terbang", imgB: U("1543466835-00a7907e9de1"), answer: "A" },
-    { prompt: "Tantangan kuliner ekstrem mana yang masih berani aku coba?", textA: "Makan Es Krim Pas Hujan Deras", imgA: U("1497034825429-c343d7c6a68f"), textB: "Makan Pedas Pas Siang Bolong", imgB: U("1588166524941-3bf61a9c41db"), answer: "B" },
-    { prompt: "Kalau terpaksa harus merelakan satu hiburan selamanya, aku lepas yang mana?", textA: "Hidup Tanpa Musik", imgA: U("1505740420928-5e560c06d30e"), textB: "Hidup Tanpa Film / Video", imgB: U("1522869635100-9f4c5e86aa37"), answer: "B" },
-    { prompt: "Skenario nyasar mana yang menurutku lebih gampang aku hadapi?", textA: "Tersesat di Hutan", imgA: U("1441974231531-c6227db76b6e"), textB: "Tersesat di Kota Asing", imgB: U("1477959858617-67f85cf4f1df"), answer: "B" },
-    { prompt: "Bakat instan mana yang paling pengen aku kuasai sekarang juga?", textA: "Bisa Semua Bahasa Dunia", imgA: U("1456513080510-7bf3a84b82f8"), textB: "Jago Main Semua Alat Musik", imgB: U("1510915361894-db8b60106cb1"), answer: "A" },
-    { prompt: "Kalau menang undian voucher gratis seumur hidup, aku pilih yang mana?", textA: "Gratis Kopi Seumur Hidup", imgA: U("1509042239860-f550ce710b93"), textB: "Gratis Pizza Seumur Hidup", imgB: U("1513104890138-7c749659a591"), answer: "B" },
-    { prompt: "Kalau masuk ke dunia fiksi, aku lebih cocok jadi siapa?", textA: "Karakter Game Petualangan", imgA: U("1542751371-adc38448a05e"), textB: "Superhero Film", imgB: U("1531259683007-016a7b628fc3"), answer: "B" },
-    { prompt: "Kondisi cuaca ekstrem mana yang masih lebih bisa aku tahan?", textA: "Cuaca Panas Terik", imgA: U("1495616811223-4d98c6e9c869"), textB: "Cuaca Dingin Menggigil", imgB: U("1515694346937-94d85e41e6f0"), answer: "B" },
-    { prompt: "Kemampuan tubuh ajaib mana yang paling berguna buat hidupku?", textA: "Nggak Pernah Ngantuk", imgA: U("1519681393784-d120267933ba"), textB: "Nggak Pernah Lapar", imgB: U("1568901346375-23c9450c58cd"), answer: "A" },
-    { prompt: "Benda ajaib dari masa depan mana yang paling aku mau?", textA: "Kamera Pemotret Masa Lalu", imgA: U("1516035069371-29a1b244cc32"), textB: "Sepatu Lari Super Cepat", imgB: U("1555529669-e69e7aa0ba9a"), answer: "B" },
-    { prompt: "Petualangan keliling dunia mana yang bakal aku ambil duluan?", textA: "Keliling Dunia Naik Kereta", imgA: U("1474487548417-781cb71495f3"), textB: "Camping di Puncak Gunung", imgB: U("1464822759023-fed622ff2c3b"), answer: "A" },
-    { prompt: "Kalau seumur hidup cuma boleh makan satu rasa, aku pilih mana?", textA: "Serba Manis (Dessert)", imgA: U("1551024601-bec78aea704b"), textB: "Serba Pedas", imgB: U("1588166524941-3bf61a9c41db"), answer: "B" }
+    { prompt: "Kalau dikasih satu kekuatan super secara acak, aku bakal pilih apa?", textA: "Bisa Terbang", imgA: U("1513002749550-c59d786b8e6c"), textB: "Bisa Menghilang", imgB: U("1531259683007-016a7b628fc3"), answer: "" },
+    { prompt: "Andai punya mesin waktu sekali pakai, aku pengen pergi ke mana?", textA: "Kembali ke Masa Lalu", imgA: U("1508962914676-134849a727f0"), textB: "Intip Masa Depan", imgB: U("1419242902214-272b3f66ee7a"), answer: "" },
+    { prompt: "Kalau harus pindah tempat tinggal ke dunia baru, aku pilih mana?", textA: "Stasiun Luar Angkasa", imgA: U("1419242902214-272b3f66ee7a"), textB: "Kota Bawah Laut", imgB: U("1507525428034-b723cf961d3e"), answer: "" },
+    { prompt: "Peliharaan ajaib mana yang paling seru buat nemenin aku di rumah?", textA: "Kucing Bisa Ngomong", imgA: U("1514888286974-6c03e2ca1dba"), textB: "Anjing Bisa Terbang", imgB: U("1543466835-00a7907e9de1"), answer: "" },
+    { prompt: "Tantangan kuliner ekstrem mana yang masih berani aku coba?", textA: "Makan Es Krim Pas Hujan Deras", imgA: U("1497034825429-c343d7c6a68f"), textB: "Makan Pedas Pas Siang Bolong", imgB: U("1588166524941-3bf61a9c41db"), answer: "" },
+    { prompt: "Kalau terpaksa harus merelakan satu hiburan selamanya, aku lepas yang mana?", textA: "Hidup Tanpa Musik", imgA: U("1505740420928-5e560c06d30e"), textB: "Hidup Tanpa Film / Video", imgB: U("1522869635100-9f4c5e86aa37"), answer: "" },
+    { prompt: "Skenario nyasar mana yang menurutku lebih gampang aku hadapi?", textA: "Tersesat di Hutan", imgA: U("1441974231531-c6227db76b6e"), textB: "Tersesat di Kota Asing", imgB: U("1477959858617-67f85cf4f1df"), answer: "" },
+    { prompt: "Bakat instan mana yang paling pengen aku kuasai sekarang juga?", textA: "Bisa Semua Bahasa Dunia", imgA: U("1456513080510-7bf3a84b82f8"), textB: "Jago Main Semua Alat Musik", imgB: U("1510915361894-db8b60106cb1"), answer: "" },
+    { prompt: "Kalau menang undian voucher gratis seumur hidup, aku pilih yang mana?", textA: "Gratis Kopi Seumur Hidup", imgA: U("1509042239860-f550ce710b93"), textB: "Gratis Pizza Seumur Hidup", imgB: U("1513104890138-7c749659a591"), answer: "" },
+    { prompt: "Kalau masuk ke dunia fiksi, aku lebih cocok jadi siapa?", textA: "Karakter Game Petualangan", imgA: U("1542751371-adc38448a05e"), textB: "Superhero Film", imgB: U("1531259683007-016a7b628fc3"), answer: "" },
+    { prompt: "Kondisi cuaca ekstrem mana yang masih lebih bisa aku tahan?", textA: "Cuaca Panas Terik", imgA: U("1495616811223-4d98c6e9c869"), textB: "Cuaca Dingin Menggigil", imgB: U("1515694346937-94d85e41e6f0"), answer: "" },
+    { prompt: "Kemampuan tubuh ajaib mana yang paling berguna buat hidupku?", textA: "Nggak Pernah Ngantuk", imgA: U("1519681393784-d120267933ba"), textB: "Nggak Pernah Lapar", imgB: U("1568901346375-23c9450c58cd"), answer: "" },
+    { prompt: "Benda ajaib dari masa depan mana yang paling aku mau?", textA: "Kamera Pemotret Masa Lalu", imgA: U("1516035069371-29a1b244cc32"), textB: "Sepatu Lari Super Cepat", imgB: U("1555529669-e69e7aa0ba9a"), answer: "" },
+    { prompt: "Petualangan keliling dunia mana yang bakal aku ambil duluan?", textA: "Keliling Dunia Naik Kereta", imgA: U("1474487548417-781cb71495f3"), textB: "Camping di Puncak Gunung", imgB: U("1464822759023-fed622ff2c3b"), answer: "" },
+    { prompt: "Kalau seumur hidup cuma boleh makan satu rasa, aku pilih mana?", textA: "Serba Manis (Dessert)", imgA: U("1551024601-bec78aea704b"), textB: "Serba Pedas", imgB: U("1588166524941-3bf61a9c41db"), answer: "" }
   ]
 };
 
 const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%' height='100%' fill='%23cbd5e1'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23334155' font-family='sans-serif' font-weight='bold' font-size='18'>Foto Pilihan</text></svg>";
 
 // State Aplikasi
-let selectedThemes = ["sehari_hari"]; // Minimal 1 tema, maksimal 5 tema
-let targetQuestionCount = 10;         // Pilihan 10 atau 15 soal
+let selectedThemes = ["sehari_hari"];
+let targetQuestionCount = 10;
 let activeStyleTheme = "theme-brutalism";
 let currentQuestions = [];
 let activeQuizData = null;
 let playIndex = 0;
 let playScore = 0;
 let friendName = "";
+let isAnswering = false;
+let latestResultLink = "";
 
 // =========================================================
-// 2. LOGIKA MULTI-TEMA (1-5 TEMA) & JUMLAH SOAL (10 / 15)
+// 2. LOGIKA MULTI-TEMA & JUMLAH SOAL
 // =========================================================
 function shuffleArray(arr) {
   const copy = [...arr];
@@ -170,7 +172,6 @@ function updateThemeButtonsUI() {
 document.querySelectorAll("#template-buttons .btn-chip").forEach(btn => {
   btn.addEventListener("click", () => {
     const key = btn.dataset.template;
-
     if (selectedThemes.includes(key)) {
       if (selectedThemes.length === 1) return;
       selectedThemes = selectedThemes.filter(item => item !== key);
@@ -178,7 +179,6 @@ document.querySelectorAll("#template-buttons .btn-chip").forEach(btn => {
       if (selectedThemes.length >= 5) return;
       selectedThemes.push(key);
     }
-
     updateThemeButtonsUI();
     buildMixedQuestions();
   });
@@ -201,7 +201,7 @@ document.getElementById("btn-reshuffle").addEventListener("click", () => {
 });
 
 // =========================================================
-// 3. SWITCHER GAYA UI (NEO-BRUTALISM VS NEUMORPHISM)
+// 3. SWITCHER GAYA UI
 // =========================================================
 function applyStyleTheme(themeClass) {
   activeStyleTheme = themeClass;
@@ -216,7 +216,7 @@ document.querySelectorAll(".theme-btn").forEach(btn => {
 });
 
 // =========================================================
-// 4. NAVIGASI HALAMAN & EDITOR SOAL + CERITA PENGANTAR
+// 4. NAVIGASI & EDITOR SOAL
 // =========================================================
 function switchView(viewId) {
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
@@ -232,6 +232,7 @@ function renderQuestionEditors() {
   currentQuestions.forEach((q, idx) => {
     const item = document.createElement("div");
     item.className = "q-item";
+    item.id = `q-card-${idx}`;
     item.innerHTML = `
       <div class="q-top">
         <div class="q-title-group">
@@ -241,8 +242,7 @@ function renderQuestionEditors() {
         ${currentQuestions.length > 2 ? `<button type="button" class="btn-delete-q" onclick="deleteQuestion(${idx})">Hapus</button>` : ""}
       </div>
 
-      <!-- Input Cerita / Pertanyaan Pengantar -->
-      <input type="text" class="q-prompt-input" value="${q.prompt}" placeholder="Tulis pertanyaan cerita (misal: Kalau libur aku sukanya ngapain?)" oninput="updatePrompt(${idx}, this.value)" />
+      <input type="text" class="q-prompt-input" value="${q.prompt}" placeholder="Tulis pertanyaan cerita..." oninput="updatePrompt(${idx}, this.value)" />
 
       <div class="option-pair">
         <div class="option-editor ${q.answer === 'A' ? 'selected-answer' : ''}">
@@ -311,7 +311,7 @@ function uploadPhoto(idx, side, inputEl) {
     const img = new Image();
     img.onload = function () {
       const canvas = document.createElement("canvas");
-      const maxWidth = 260;
+      const maxWidth = 150;
       const scale = maxWidth / img.width;
       canvas.width = maxWidth;
       canvas.height = img.height * scale;
@@ -319,7 +319,7 @@ function uploadPhoto(idx, side, inputEl) {
       const ctx = canvas.getContext("2d");
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-      const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.55);
+      const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.45);
       if (side === "A") currentQuestions[idx].imgA = compressedDataUrl;
       else currentQuestions[idx].imgB = compressedDataUrl;
       renderQuestionEditors();
@@ -336,14 +336,14 @@ document.getElementById("btn-add-question").addEventListener("click", () => {
     imgA: U("1518455027359-f3f8164ba6bd"),
     textB: "Pilihan B",
     imgB: U("1498050108023-c5249f4df085"),
-    answer: "A",
+    answer: "",
     themeLabel: "Custom"
   });
   renderQuestionEditors();
 });
 
 // =========================================================
-// 5. KOMPRESI DATA KE URL HASH
+// 5. URL-SAFE ENCODE & DECODE (ANTI TERPOTONG DI CHAT)
 // =========================================================
 const UNSPLASH_PREFIX = "https://images.unsplash.com/photo-";
 const UNSPLASH_SUFFIX = "?w=450&q=75";
@@ -362,7 +362,22 @@ function unpackUrl(str) {
   return str;
 }
 
-function encodeQuizToHash(quizObj) {
+function toUrlSafeBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach(b => (bin += String.fromCharCode(b)));
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function fromUrlSafeBase64(b64) {
+  let std = b64.replace(/-/g, "+").replace(/_/g, "/");
+  while (std.length % 4) std += "=";
+  const bin = atob(std);
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function encodeQuizData(quizObj) {
   const compact = {
     c: quizObj.creator,
     m: quizObj.minScore,
@@ -377,19 +392,12 @@ function encodeQuizToHash(quizObj) {
       item.answer
     ])
   };
-  const jsonStr = JSON.stringify(compact);
-  const bytes = new TextEncoder().encode(jsonStr);
-  let binString = "";
-  bytes.forEach(b => (binString += String.fromCharCode(b)));
-  return btoa(binString);
+  return toUrlSafeBase64(JSON.stringify(compact));
 }
 
-function decodeQuizFromHash(base64Str) {
-  const binString = atob(base64Str);
-  const bytes = Uint8Array.from(binString, c => c.charCodeAt(0));
-  const jsonStr = new TextDecoder().decode(bytes);
+function decodeQuizData(encodedStr) {
+  const jsonStr = fromUrlSafeBase64(encodedStr);
   const compact = JSON.parse(jsonStr);
-
   return {
     creator: compact.c,
     minScore: compact.m,
@@ -407,6 +415,18 @@ function decodeQuizFromHash(base64Str) {
 }
 
 document.getElementById("btn-generate").addEventListener("click", () => {
+  // Pastikan semua soal sudah dipilih jawabannya
+  const unansweredIdx = currentQuestions.findIndex(q => q.answer !== "A" && q.answer !== "B");
+  if (unansweredIdx !== -1) {
+    const targetCard = document.getElementById(`q-card-${unansweredIdx}`);
+    if (targetCard) {
+      targetCard.classList.add("missing-answer");
+      targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    alert(`Pilih jawabanmu dulu di Soal #${unansweredIdx + 1} sebelum membuat link!`);
+    return;
+  }
+
   const name = document.getElementById("creator-name").value.trim() || "Aku";
   const minScore = parseInt(document.getElementById("min-score").value, 10);
   const secret = document.getElementById("secret-message").value.trim() || "Makasih udah kenal aku sejauh ini!";
@@ -419,11 +439,12 @@ document.getElementById("btn-generate").addEventListener("click", () => {
     questions: currentQuestions
   };
 
-  const encoded = encodeQuizToHash(payload);
-  const fullUrl = `${window.location.origin}${window.location.pathname}#quiz=${encoded}`;
+  const encoded = encodeQuizData(payload);
+  const fullUrl = `${window.location.origin}${window.location.pathname}?quiz=${encoded}`;
 
   document.getElementById("share-url").value = fullUrl;
   document.getElementById("share-box").classList.remove("hidden");
+  document.getElementById("url-warning").classList.toggle("hidden", fullUrl.length < 3800);
   activeQuizData = payload;
 });
 
@@ -440,7 +461,7 @@ document.getElementById("btn-preview-play").addEventListener("click", () => {
 });
 
 // =========================================================
-// 6. LOGIKA BERMAIN TEMAN & KARTU HASIL
+// 6. LOGIKA BERMAIN TEMAN & KARTU HASIL + LINK HASIL
 // =========================================================
 function setupPlayerIntro(quizData) {
   activeQuizData = quizData;
@@ -458,6 +479,7 @@ document.getElementById("btn-start-quiz").addEventListener("click", () => {
   friendName = document.getElementById("friend-name").value.trim() || "Teman Misterius";
   playIndex = 0;
   playScore = 0;
+  isAnswering = false;
 
   document.getElementById("play-intro").classList.add("hidden");
   document.getElementById("play-arena").classList.remove("hidden");
@@ -466,6 +488,7 @@ document.getElementById("btn-start-quiz").addEventListener("click", () => {
 });
 
 function renderPlayQuestion() {
+  isAnswering = false;
   const total = activeQuizData.questions.length;
   const q = activeQuizData.questions[playIndex];
 
@@ -485,65 +508,99 @@ function renderPlayQuestion() {
 }
 
 function handleChoice(selectedSide) {
+  if (isAnswering) return;
+  isAnswering = true;
+
+  const pickedCard = document.getElementById(selectedSide === "A" ? "choice-a" : "choice-b");
+  pickedCard.classList.add("picked");
+
   const q = activeQuizData.questions[playIndex];
   if (selectedSide === q.answer) playScore++;
 
-  playIndex++;
-  if (playIndex < activeQuizData.questions.length) {
-    renderPlayQuestion();
-  } else {
-    showResultCard();
-  }
+  setTimeout(() => {
+    pickedCard.classList.remove("picked");
+    playIndex++;
+    if (playIndex < activeQuizData.questions.length) {
+      renderPlayQuestion();
+    } else {
+      renderResultScreen({
+        creator: activeQuizData.creator,
+        friend: friendName,
+        score: playScore,
+        total: activeQuizData.questions.length,
+        minScore: activeQuizData.minScore,
+        secret: activeQuizData.secret,
+        styleTheme: activeQuizData.styleTheme
+      });
+    }
+  }, 350);
 }
 
 document.getElementById("choice-a").addEventListener("click", () => handleChoice("A"));
 document.getElementById("choice-b").addEventListener("click", () => handleChoice("B"));
 
-function showResultCard() {
-  const total = activeQuizData.questions.length;
-  const percentage = Math.round((playScore / total) * 100);
+function renderResultScreen(resData) {
+  if (resData.styleTheme) {
+    applyStyleTheme(resData.styleTheme);
+  }
 
-  document.getElementById("res-friend").textContent = friendName;
-  document.getElementById("res-creator").textContent = activeQuizData.creator;
+  const percentage = Math.round((resData.score / resData.total) * 100);
+  document.getElementById("res-friend").textContent = resData.friend;
+  document.getElementById("res-creator").textContent = resData.creator;
   document.getElementById("res-score").textContent = `${percentage}%`;
-  document.getElementById("res-fraction").textContent = `${playScore}/${total} BENAR`;
+  document.getElementById("res-fraction").textContent = `${resData.score}/${resData.total} BENAR`;
 
   let title = "";
   let desc = "";
   if (percentage >= 80) {
     title = "Bestie Sejati / Soulmate";
-    desc = `Gokil! Kamu hapal luar dalam sama kebiasaan ${activeQuizData.creator}.`;
+    desc = `Gokil! Kamu hapal luar dalam sama kebiasaan ${resData.creator}.`;
   } else if (percentage >= 50) {
     title = "Teman Nongkrong Asik";
     desc = "Lumayan kenal, tapi masih ada beberapa sisi rahasia yang belum ketebak.";
   } else {
     title = "Stranger yang Nyasar";
-    desc = `Waduh, kayaknya kalian perlu jadwalin nongkrong bareng lagi deh!`;
+    desc = "Waduh, kayaknya kalian perlu jadwalin nongkrong bareng lagi deh!";
   }
 
   document.getElementById("res-title").textContent = title;
   document.getElementById("res-desc").textContent = desc;
 
   const vaultBox = document.getElementById("vault-box");
-  if (percentage >= activeQuizData.minScore) {
+  if (percentage >= resData.minScore) {
     vaultBox.classList.remove("locked");
     vaultBox.classList.add("unlocked");
     document.getElementById("vault-icon").textContent = "🔓";
-    document.getElementById("vault-status").textContent = `Pesan Rahasia dari ${activeQuizData.creator}:`;
-    document.getElementById("vault-content").textContent = `"${activeQuizData.secret}"`;
+    document.getElementById("vault-status").textContent = `Pesan Rahasia dari ${resData.creator}:`;
+    document.getElementById("vault-content").textContent = `"${resData.secret}"`;
   } else {
     vaultBox.classList.add("locked");
     vaultBox.classList.remove("unlocked");
     document.getElementById("vault-icon").textContent = "🔒";
     document.getElementById("vault-status").textContent = "Pesan Rahasia Terkunci";
-    document.getElementById("vault-content").textContent = `Butuh skor minimal ${activeQuizData.minScore}% untuk membuka pesan dari ${activeQuizData.creator}.`;
+    document.getElementById("vault-content").textContent = `Butuh skor minimal ${resData.minScore}% untuk membuka pesan dari ${resData.creator}.`;
   }
+
+  // Buat link khusus hasil skor agar bisa dikirim balik ke pembuat kuis
+  const encodedResult = toUrlSafeBase64(JSON.stringify(resData));
+  latestResultLink = `${window.location.origin}${window.location.pathname}?res=${encodedResult}`;
+
+  const retryBtn = document.getElementById("btn-retry");
+  retryBtn.classList.toggle("hidden", !activeQuizData);
 
   switchView("view-result");
 }
 
+document.getElementById("btn-share-result").addEventListener("click", () => {
+  if (!latestResultLink) return;
+  navigator.clipboard.writeText(latestResultLink);
+  const btn = document.getElementById("btn-share-result");
+  btn.textContent = "Link Hasil Tersalin! Kirim ke Temanmu";
+  setTimeout(() => (btn.textContent = "Salin Link Hasil untuk Dikirim Balik"), 2500);
+});
+
 document.getElementById("btn-retry").addEventListener("click", () => {
-  setupPlayerIntro(activeQuizData);
+  if (activeQuizData) setupPlayerIntro(activeQuizData);
 });
 
 document.getElementById("btn-create-own").addEventListener("click", () => {
@@ -557,17 +614,33 @@ document.getElementById("btn-create-own").addEventListener("click", () => {
 // 7. INISIALISASI SAAT HALAMAN DIBUKA
 // =========================================================
 window.addEventListener("DOMContentLoaded", () => {
+  const params = new URLSearchParams(window.location.search);
   const hash = window.location.hash;
-  if (hash && hash.startsWith("#quiz=")) {
+
+  // Cek apakah link berisi hasil skor (?res=...)
+  const resParam = params.get("res") || (hash.startsWith("#res=") ? hash.slice(5) : null);
+  if (resParam) {
     try {
-      const encoded = hash.replace("#quiz=", "");
-      const parsedData = decodeQuizFromHash(encoded);
-      setupPlayerIntro(parsedData);
+      const parsedResult = JSON.parse(fromUrlSafeBase64(resParam));
+      renderResultScreen(parsedResult);
       return;
     } catch (err) {
-      console.error("Gagal membaca link kuis:", err);
+      alert("Link hasil kuis rusak atau terpotong saat disalin.");
     }
   }
+
+  // Cek apakah link berisi kuis (?quiz=... atau #quiz=...)
+  const quizParam = params.get("quiz") || (hash.startsWith("#quiz=") ? hash.slice(6) : null);
+  if (quizParam) {
+    try {
+      const parsedQuiz = decodeQuizData(quizParam);
+      setupPlayerIntro(parsedQuiz);
+      return;
+    } catch (err) {
+      alert("Link kuis terpotong atau tidak lengkap. Pastikan menyalin seluruh link dari pembuat kuis.");
+    }
+  }
+
   updateThemeButtonsUI();
   buildMixedQuestions();
 });
